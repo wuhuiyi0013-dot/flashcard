@@ -1,46 +1,50 @@
-{
-  "cards": [
-    {
-      "id": 1,
-      "sentence": "Als sich die Bankräuber nach sechs Tagen der Polizei ergeben...",
-      "context": "斯德哥爾摩銀行搶劫案",
-      "explanation": {
-        "grammar": "虛擬結構 + 現在時敘述。虛擬式創造戲劇性效果。",
-        "keyWords": {
-          "ergeben": {
-            "meaning": "投降、屈服",
-            "usage": "被動、無奈、經過抵抗後",
-            "synonym": {
-              "aufgeben": "主動放棄（理性決定）"
-            }
-          }
-        }
-      },
-      "exampleUserSentences": [
-        {
-          "sentence": "Die Soldaten ergaben sich nach einer langen Schlacht.",
-          "translation": "士兵們經過一場長戰役後投降了。",
-          "explanation": "展示了被動投降的情況"
-        }
-      ]
-    },
-    {
-      "id": 2,
-      "sentence": "Der Prozess ergab neue Erkenntnisse über die Tierwelt.",
-      "context": "科學研究發現",
-      "explanation": {
-        "grammar": "ergeben 的第二意思：產生結果、導致。通常用於被動或中性描述。",
-        "keyWords": {
-          "Erkenntnisse": {
-            "meaning": "認識、發現、領悟",
-            "usage": "複數名詞，通常指重要發現或新知識",
-            "synonym": {
-              "Entdeckung": "發現（更強調新奇性）"
-            }
-          }
-        }
-      },
-      "exampleUserSentences": []
-    }
-  ]
-}
+[
+  {
+    "question": "Nominative Case",
+    "german": "Der Mann sitzt.",
+    "english": "The man is sitting.",
+    "category": "Cases"
+  },
+  {
+    "question": "Accusative Case",
+    "german": "Ich sehe den Mann.",
+    "english": "I see the man.",
+    "category": "Cases"
+  },
+  {
+    "question": "Dative Case",
+    "german": "Ich gebe dem Mann ein Buch.",
+    "english": "I give the man a book.",
+    "category": "Cases"
+  },
+  {
+    "question": "Genitive Case",
+    "german": "Das Buch des Mannes ist interessant.",
+    "english": "The man's book is interesting.",
+    "category": "Cases"
+  },
+  {
+    "question": "Present Tense",
+    "german": "Ich lerne Deutsch.",
+    "english": "I learn German.",
+    "category": "Tenses"
+  },
+  {
+    "question": "Simple Past Tense",
+    "german": "Ich lernte Deutsch.",
+    "english": "I learned German.",
+    "category": "Tenses"
+  },
+  {
+    "question": "Present Perfect Tense",
+    "german": "Ich habe Deutsch gelernt.",
+    "english": "I have learned German.",
+    "category": "Tenses"
+  },
+  {
+    "question": "Separable Verb",
+    "german": "Ich rufe dich an.",
+    "english": "I call you up.",
+    "category": "Verbs"
+  }
+]

@@ -1,222 +1,101 @@
 let cardsData = [];
-let currentCardIndex = 0;
-let userAnswers = {};
+let currentIndex = 0;
+let stats = {
+    correct: 0,
+    incorrect: 0
+};
 
-// Load cards from JSON file
+// Load data from JSON file
 function loadCards() {
     fetch('flashcard_data.json')
         .then(response => response.json())
         .then(data => {
-            cardsData = data.cards;
-            document.getElementById('totalNum').textContent = cardsData.length;
-            renderCard();
-        })
-        .catch(() => {
-            // Fallback to default data if JSON cannot be loaded
-            loadDefaultData();
-        });
-}
-
-// Load default data if JSON file is not available
-function loadDefaultData() {
-    cardsData = [
-        {
-            id: 1,
-            sentence: "Als sich die Bankräuber nach sechs Tagen der Polizei ergeben...",
-            context: "斯德哥爾摩銀行搶劫案",
-            explanation: {
-                grammar: "虛擬結構 + 現在時敘述。虛擬式創造戲劇性效果。",
-                keyWords: {
-                    "ergeben": {
-                        meaning: "投降、屈服",
-                        usage: "被動、無奈、經過抵抗後",
-                        synonym: {
-                            "aufgeben": "主動放棄（理性決定）"
-                        }
-                    }
-                }
-            },
-            exampleUserSentences: []
-        }
-    ];
-    document.getElementById('totalNum').textContent = cardsData.length;
-    renderCard();
-}
-
-// Render the current card
-function renderCard() {
-    if (!cardsData.length) return;
-    
-    const card = cardsData[currentCardIndex];
-    const container = document.getElementById('cardsContainer');
-    const currentNum = document.getElementById('currentNum');
-    
-    currentNum.textContent = currentCardIndex + 1;
-    
-    let html = `
-        <div class="section">
-            <div class="sentence-card">
-                <div class="sentence-text">"${card.sentence}"</div>
-                <div class="sentence-context">📍 ${card.context}</div>
-            </div>
-            
-            <div class="section-label">語法解釋</div>
-            <div class="grammar-box">${card.explanation.grammar}</div>
-            
-            <div class="section-label">關鍵詞彙 & 同義詞</div>
-            <div class="keywords-container">
-    `;
-    
-    for (const [keyword, details] of Object.entries(card.explanation.keyWords)) {
-        html += `
-            <div class="keyword-card" onclick="toggleKeyword(this)">
-                <div class="keyword-title">🔹 ${keyword}</div>
-                <div class="keyword-content">
-                    <div class="keyword-section">
-                        <label>含義</label>
-                        <p>${details.meaning}</p>
-                    </div>
-                    <div class="keyword-section">
-                        <label>用法</label>
-                        <p>${details.usage}</p>
-                    </div>
-        `;
-        
-        if (details.synonym) {
-            html += `<div class="keyword-section">
-                <label>同義詞對比</label>`;
-            for (const [synWord, synExplain] of Object.entries(details.synonym)) {
-                html += `
-                    <div class="synonym-box">
-                        <strong>${synWord}</strong>
-                        <p>${synExplain}</p>
-                    </div>
-                `;
+            cardsData = data;
+            if (cardsData.length === 0) {
+                console.error('No cards found in data file');
+                return;
             }
-            html += `</div>`;
-        }
-        
-        html += `</div></div>`;
-    }
+            displayCard();
+            updateStats();
+        })
+        .catch(error => console.error('Error loading cards:', error));
+}
+
+// Display current card
+function displayCard() {
+    if (cardsData.length === 0) return;
+
+    const card = cardsData[currentIndex];
+    const cardElement = document.getElementById('card');
     
-    html += `</div>`;
+    // Reset flip state
+    cardElement.classList.remove('flipped');
     
-    // Add practice section
-    html += `
-        <div class="input-section">
-            <div class="input-label">✍️ 用這句話的語法造句練習</div>
-            <textarea id="userInput" placeholder="請用本卡片中的語法點造一個句子..."></textarea>
-            <div class="stats-bar">
-                <div class="stat">
-                    <div class="stat-value" id="cardStatus">-</div>
-                    <div class="stat-label">掌握狀態</div>
-                </div>
-                <div class="stat">
-                    <div class="stat-value" id="accuracy">-</div>
-                    <div class="stat-label">句子質量</div>
-                </div>
-            </div>
-        </div>
-    `;
+    // Update content
+    document.getElementById('question').textContent = card.question || 'German Grammar';
+    document.getElementById('german').textContent = card.german;
+    document.getElementById('english').textContent = card.english;
     
-    // Add example sentences if available
-    if (card.exampleUserSentences && card.exampleUserSentences.length > 0) {
-        html += `
-            <div class="example-section">
-                <div class="example-title">📚 參考例句</div>
-        `;
-        card.exampleUserSentences.forEach(example => {
-            html += `
-                <div class="example-item">
-                    <div class="example-sentence">${example.sentence}</div>
-                    <div class="example-translation">${example.translation}</div>
-                    <div class="example-note">💡 ${example.explanation}</div>
-                </div>
-            `;
+    // Update counter
+    document.getElementById('currentCard').textContent = currentIndex + 1;
+    document.getElementById('totalCards').textContent = cardsData.length;
+}
+
+// Flip card on click
+document.addEventListener('DOMContentLoaded', function() {
+    const card = document.getElementById('card');
+    if (card) {
+        card.addEventListener('click', function() {
+            this.classList.toggle('flipped');
         });
-        html += `</div>`;
     }
-    
-    html += `</div>`;
-    
-    container.innerHTML = html;
-    
-    // Restore previous user input
-    if (userAnswers[card.id]) {
-        document.getElementById('userInput').value = userAnswers[card.id];
-        updateCardStatus();
-    }
-}
-
-// Toggle keyword card expansion
-function toggleKeyword(element) {
-    element.classList.toggle('expanded');
-}
-
-// Update card status based on input
-function updateCardStatus() {
-    const textarea = document.getElementById('userInput');
-    const text = textarea.value.trim();
-    const statusEl = document.getElementById('cardStatus');
-    
-    if (!text) {
-        statusEl.textContent = '未填';
-        statusEl.style.color = '#999';
-    } else if (text.length < 10) {
-        statusEl.textContent = '太短';
-        statusEl.style.color = '#f59e0b';
-    } else {
-        statusEl.textContent = '已填';
-        statusEl.style.color = '#10b981';
-    }
-    
-    updateSuccessRate();
-}
-
-// Update overall success/completion rate
-function updateSuccessRate() {
-    let filled = 0;
-    for (const key in userAnswers) {
-        if (userAnswers[key].trim().length > 10) filled++;
-    }
-    const rate = Math.round((filled / cardsData.length) * 100);
-    document.getElementById('successRate').textContent = rate + '%';
-}
-
-// Save current input to userAnswers
-function saveInput() {
-    const card = cardsData[currentCardIndex];
-    const input = document.getElementById('userInput');
-    userAnswers[card.id] = input.value;
-    updateCardStatus();
-}
-
-// Navigate to next card
-function nextCard() {
-    if (currentCardIndex < cardsData.length - 1) {
-        saveInput();
-        currentCardIndex++;
-        renderCard();
-        document.querySelector('.main-content').scrollTop = 0;
-    }
-}
-
-// Navigate to previous card
-function previousCard() {
-    if (currentCardIndex > 0) {
-        saveInput();
-        currentCardIndex--;
-        renderCard();
-        document.querySelector('.main-content').scrollTop = 0;
-    }
-}
-
-// Listen for input changes
-document.addEventListener('input', (e) => {
-    if (e.target.id === 'userInput') {
-        saveInput();
-    }
+    loadCards();
 });
 
-// Initialize app
-loadCards();
+// Mark as correct
+function markCorrect() {
+    stats.correct++;
+    nextCard();
+    updateStats();
+}
+
+// Mark as incorrect
+function markIncorrect() {
+    stats.incorrect++;
+    nextCard();
+    updateStats();
+}
+
+// Next card
+function nextCard() {
+    if (cardsData.length === 0) return;
+    currentIndex = (currentIndex + 1) % cardsData.length;
+    displayCard();
+}
+
+// Previous card
+function previousCard() {
+    if (cardsData.length === 0) return;
+    currentIndex = (currentIndex - 1 + cardsData.length) % cardsData.length;
+    displayCard();
+}
+
+// Update stats display
+function updateStats() {
+    document.getElementById('correctCount').textContent = stats.correct;
+    document.getElementById('incorrectCount').textContent = stats.incorrect;
+    
+    const total = stats.correct + stats.incorrect;
+    const percentage = total === 0 ? 0 : Math.round((stats.correct / total) * 100);
+    document.getElementById('progressPercentage').textContent = percentage + '%';
+}
+
+// Reset progress
+function resetProgress() {
+    if (confirm('Are you sure you want to reset your progress?')) {
+        stats = { correct: 0, incorrect: 0 };
+        currentIndex = 0;
+        displayCard();
+        updateStats();
+    }
+}
