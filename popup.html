@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>德文語法卡片 - 播客精讀</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <div class="header">
+            <div class="header-content">
+                <h1>德文語法卡片</h1>
+                <div class="header-meta">
+                    <div class="meta-item">
+                        <span id="currentNum">1</span> / <span id="totalNum">5</span>
+                    </div>
+                    <div class="meta-item">
+                        ✓ <span id="successRate">0%</span> 正確率
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div id="cardsContainer"></div>
+        </div>
+        
+        <div class="footer">
+            <button class="btn btn-secondary" onclick="previousCard()">← 上一張</button>
+            <button class="btn btn-primary" onclick="nextCard()">下一張 →</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

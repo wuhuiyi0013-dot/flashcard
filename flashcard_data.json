@@ -1,0 +1,46 @@
+{
+  "cards": [
+    {
+      "id": 1,
+      "sentence": "Als sich die Bankräuber nach sechs Tagen der Polizei ergeben...",
+      "context": "斯德哥爾摩銀行搶劫案",
+      "explanation": {
+        "grammar": "虛擬結構 + 現在時敘述。虛擬式創造戲劇性效果。",
+        "keyWords": {
+          "ergeben": {
+            "meaning": "投降、屈服",
+            "usage": "被動、無奈、經過抵抗後",
+            "synonym": {
+              "aufgeben": "主動放棄（理性決定）"
+            }
+          }
+        }
+      },
+      "exampleUserSentences": [
+        {
+          "sentence": "Die Soldaten ergaben sich nach einer langen Schlacht.",
+          "translation": "士兵們經過一場長戰役後投降了。",
+          "explanation": "展示了被動投降的情況"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "sentence": "Der Prozess ergab neue Erkenntnisse über die Tierwelt.",
+      "context": "科學研究發現",
+      "explanation": {
+        "grammar": "ergeben 的第二意思：產生結果、導致。通常用於被動或中性描述。",
+        "keyWords": {
+          "Erkenntnisse": {
+            "meaning": "認識、發現、領悟",
+            "usage": "複數名詞，通常指重要發現或新知識",
+            "synonym": {
+              "Entdeckung": "發現（更強調新奇性）"
+            }
+          }
+        }
+      },
+      "exampleUserSentences": []
+    }
+  ]
+}
