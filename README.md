@@ -1,222 +1,235 @@
-# 🎓 Flashcard
+# 🎓 German Grammar Flashcards
 
-A beautiful browser extension for learning German grammar through interactive flashcards.
+A beautiful, interactive web application for learning German grammar. Study German cases, tenses, verbs, and more with an intuitive flashcard interface.
 
 ## ✨ Features
 
-- 📚 **Interactive Flashcards** - Learn German grammar with spaced repetition
-- 🎨 **Beautiful UI** - Modern, responsive design with smooth animations
-- 💡 **Detailed Explanations** - Grammar explanations with keyword analysis
-- 📝 **Practice Exercises** - Create your own sentences using grammar patterns
-- 📊 **Progress Tracking** - Monitor your learning accuracy and completion rate
-- 🌐 **Offline Support** - Works without internet connection
-- 🇩🇪 **Language Focus** - German grammar and vocabulary learning
+- 🎯 **Interactive Flashcards** - Click to flip and reveal answers
+- 📊 **Progress Tracking** - Track correct and incorrect answers
+- 💾 **Local Storage** - Your progress is saved automatically
+- 📱 **Responsive Design** - Works on desktop, tablet, and mobile
+- 🎨 **Beautiful UI** - Modern gradient design with smooth animations
+- ⚡ **Fast & Lightweight** - Pure HTML, CSS, and JavaScript
+- 🌐 **No Backend Needed** - Runs 100% in your browser
 
-## 📂 Project Structure
+## 🚀 Live Demo
 
+Your app is deployed and live at: **https://wuhuiyi0013-dot.github.io/**
+
+Visit it now and start learning German! 🇩🇪
+
+## 📥 Installation
+
+### Option 1: Use Online (No Installation Needed)
+Just visit: https://wuhuiyi0013-dot.github.io/
+
+### Option 2: Run Locally
+```bash
+# Clone the repository
+git clone https://github.com/wuhuiyi0013-dot/wuhuiyi0013-dot.github.io.git
+cd wuhuiyi0013-dot.github.io
+
+# Start a local server
+python -m http.server 8000
+# or with Python 3
+python3 -m http.server 8000
+
+# Open http://localhost:8000 in your browser
 ```
-flashcard/
-├── README.md                 # This file
-├── popup.html               # Main UI and app structure
-├── styles.css              # Styling and animations
-├── script.js               # Core functionality and logic
-├── flashcard_data.json     # Grammar card data
-└── manifest.json           # Extension configuration (if applicable)
-```
 
-## 🚀 Installation
+### Option 3: Use as Browser Extension
+You can also use this as a browser extension by loading it in Chrome/Firefox with a `manifest.json`.
 
-### As a Chrome/Brave Extension:
+## 📖 How to Use
 
-1. Clone or download this repository
-2. Open Chrome/Brave and go to `chrome://extensions/`
-3. Enable "Developer mode" (top right)
-4. Click "Load unpacked" and select this folder
-5. The extension will appear in your extensions menu
-
-### As a Standalone Web App:
-
-1. Simply open `popup.html` in your browser
-2. Or serve locally with: `python -m http.server 8000`
-
-## 📖 Usage
-
-1. **View Cards** - Navigate through flashcards using Previous/Next buttons
-2. **Read Explanations** - Each card shows grammar explanations
-3. **Expand Keywords** - Click on keyword cards to see meanings and synonyms
-4. **Practice** - Write example sentences in the practice section
-5. **Track Progress** - Monitor your completion rate in the header
-
-### Card Structure
-
-Each flashcard contains:
-- **Sentence** - Example German sentence
-- **Context** - Where the sentence comes from
-- **Grammar Explanation** - Detailed grammar notes
-- **Keywords** - Vocabulary with definitions and synonyms
-- **Practice Section** - Write your own sentences
-- **Reference Examples** - Example sentences and translations
+1. **View a Card** - Read the German text and question
+2. **Flip the Card** - Click on the card to reveal the English translation
+3. **Mark Your Answer** - Click "✓ Got it" if you knew it, "✗ Missed it" if you didn't
+4. **Track Progress** - See your stats at the top (Correct/Incorrect/Progress)
+5. **Reset** - Start over with the "Reset Progress" button
 
 ## 📋 Data Format
 
-Cards are stored in `flashcard_data.json`. Each card should follow this structure:
+The flashcards are stored in `flashcard_data.json`. Each card object has:
 
 ```json
 {
-  "cards": [
-    {
-      "id": 1,
-      "sentence": "German sentence example",
-      "context": "Context or source",
-      "explanation": {
-        "grammar": "Grammar explanation",
-        "keyWords": {
-          "word": {
-            "meaning": "Definition",
-            "usage": "Usage notes",
-            "synonym": {
-              "synonymWord": "Synonym explanation"
-            }
-          }
-        }
-      },
-      "exampleUserSentences": [
-        {
-          "sentence": "Example sentence",
-          "translation": "English translation",
-          "explanation": "Why this example"
-        }
-      ]
-    }
-  ]
+  "question": "Topic/Hint",
+  "german": "German text",
+  "english": "English translation",
+  "category": "Category name"
 }
 ```
 
-## 🎨 Customization
+### Example:
+```json
+[
+  {
+    "question": "Nominative Case",
+    "german": "Der Mann sitzt.",
+    "english": "The man is sitting.",
+    "category": "Cases"
+  },
+  {
+    "question": "Present Tense",
+    "german": "Ich lerne Deutsch.",
+    "english": "I learn German.",
+    "category": "Tenses"
+  }
+]
+```
 
-### Colors
+## 🎨 Customize
 
+### Change Colors
 Edit the CSS variables in `styles.css`:
-
 ```css
 :root {
-    --primary: #8b5cf6;      /* Purple */
-    --secondary: #ec4899;    /* Pink */
-    --accent: #f59e0b;       /* Orange */
-    --success: #10b981;      /* Green */
-    --danger: #ef4444;       /* Red */
-    --dark: #1f2937;         /* Dark Gray */
-    --light: #f9fafb;        /* Light Gray */
-    --border: #e5e7eb;       /* Border */
+    --primary: #4f46e5;      /* Main color - currently indigo */
+    --secondary: #ec4899;    /* Accent color - currently pink */
+    --success: #10b981;      /* Correct color - currently green */
+    --danger: #ef4444;       /* Incorrect color - currently red */
+    --background: #f3f4f6;   /* Background color */
+    --card-bg: #ffffff;      /* Card background */
 }
 ```
 
-### Title and Language
+### Add More Cards
+Edit `flashcard_data.json` and add new objects to the array:
+```json
+{
+  "question": "Your Question",
+  "german": "German example",
+  "english": "English translation",
+  "category": "Your Category"
+}
+```
 
-Edit `popup.html` to change:
-- `<title>` tag for extension name
-- `<h1>` in header for app title
-- Replace Chinese text with your preferred language
+### Change App Title
+Edit `index.html`:
+```html
+<title>Your App Title</title>
+<h1>🎓 Your Title Here</h1>
+```
 
 ## 🛠️ Development
 
-### Adding New Cards
+### Project Structure
+```
+├── index.html              # Main HTML file
+├── styles.css             # All styling
+├── script.js              # All JavaScript logic
+├── flashcard_data.json    # Your flashcard data
+└── README.md              # This file
+```
 
-1. Edit `flashcard_data.json`
-2. Add new card objects following the structure above
-3. The app automatically loads and displays all cards
+### Add More Features
+You can easily extend the app by modifying:
+- `index.html` - Add new UI elements
+- `styles.css` - Add new animations and styles
+- `script.js` - Add new functionality
 
 ### Local Testing
-
 ```bash
 # Serve locally
 python -m http.server 8000
 
-# Visit
-http://localhost:8000/popup.html
+# Open in browser
+http://localhost:8000
 ```
 
-### Browser Console
+## 🔄 Deploy Updates
 
-Debug in browser DevTools:
+To update your live app:
+
+```bash
+# Make changes to your files
+# Then commit and push to GitHub
+
+git add .
+git commit -m "Update flashcards and styling"
+git push origin main
+
+# Your changes will be live in seconds!
+```
+
+## 🌐 Deploy to Other Platforms
+
+### Vercel (Recommended)
+```bash
+npm install -g vercel
+vercel
+```
+
+### Netlify
+```bash
+npm install -g netlify-cli
+netlify deploy --prod --dir .
+```
+
+### GitHub Pages (Already Set Up!)
+Your site is automatically deployed to: `https://wuhuiyi0013-dot.github.io/`
+
+## 💡 Pro Tips
+
+### Add Categories Filter
+Modify `script.js` to filter cards by category:
 ```javascript
-console.log(cardsData);        // View all cards
-console.log(userAnswers);      // View saved answers
-console.log(currentCardIndex); // View current position
+const category = 'Cases';
+const filteredCards = cards.filter(card => card.category === category);
 ```
 
-## 🔧 File Descriptions
+### Export Progress
+Save your statistics:
+```javascript
+const stats = {
+  correct: correctCount,
+  incorrect: incorrectCount,
+  accuracy: (correctCount / (correctCount + incorrectCount) * 100).toFixed(1)
+};
+```
 
-### `popup.html`
-Main HTML structure with:
-- Header with progress indicators
-- Card display container
-- Navigation buttons
-
-### `styles.css`
-Complete styling including:
-- Color variables and theming
-- Responsive design for mobile/desktop
-- Smooth animations and transitions
-- Custom scrollbar styling
-
-### `script.js`
-Core functionality:
-- Load and render cards
-- Navigation between cards
-- Save user responses
-- Track progress and accuracy
-
-### `flashcard_data.json`
-Data storage with card definitions and examples
+### Connect to Backend
+Replace the `fetch('flashcard_data.json')` call with an API endpoint:
+```javascript
+fetch('https://your-api.com/flashcards')
+  .then(response => response.json())
+  .then(data => loadCards(data));
+```
 
 ## 📱 Responsive Design
 
 The app is fully responsive:
-- **Desktop** - Full 700px width with optimized layout
-- **Tablet** - Adapts to screen size with flexible grid
-- **Mobile** - Single column, full width buttons
+- **Desktop** - Full width with optimized layout
+- **Tablet** - Adapts to screen size
+- **Mobile** - Single column, touch-friendly buttons
 
-## 🎯 Features in Detail
+## 🎓 Sample Cards Included
 
-### Smart Progress Tracking
-- Shows current card number and total
-- Displays overall accuracy percentage
-- Marks cards as "Completed" or "Incomplete"
-
-### Interactive Keyword Cards
-- Click to expand and collapse
-- Shows meanings, usage, and synonyms
-- Visual feedback on hover
-
-### Practice Section
-- Real-time status feedback
-- Quality assessment (Too Short, Filled, etc.)
-- Persistent storage of your answers
-
-## ⚡ Performance
-
-- Lightweight with minimal dependencies
-- Smooth animations using CSS transforms
-- Efficient DOM updates
-- Local storage for answers
+The app comes with sample German grammar cards:
+- Nominative, Accusative, Dative, Genitive cases
+- Present & Past tense examples
+- Separable & Reflexive verbs
 
 ## 📝 License
 
-[Add your license here]
+MIT License - feel free to use and modify this project!
 
 ## 🤝 Contributing
 
-Contributions welcome! Please:
-1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Submit a pull request
+Contributions are welcome! Feel free to:
+- Fork this project
+- Submit pull requests
+- Report issues
+- Suggest improvements
 
 ## 📧 Support
 
-For issues or feature requests, please open a GitHub issue.
+For issues or questions, create an issue on GitHub: 
+https://github.com/wuhuiyi0013-dot/wuhuiyi0013-dot.github.io/issues
 
 ---
 
-**Happy Learning! 🚀 Viel Erfolg beim Deutschlernen!**
+**Happy Learning! 🎓 Viel Erfolg beim Deutschlernen!**
+
+Built with ❤️ | Deployed on GitHub Pages | [Visit Live App →](https://wuhuiyi0013-dot.github.io/)
